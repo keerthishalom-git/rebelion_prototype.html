@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Rebelion.io — Prototype</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#FAF8FF;--card:#fff;--border:#EAE4FF;
+  --purple:#5B4FCF;--pl:#F0EDFF;--pm:#A898E0;
+  --text:#2A1F6E;--sub:#B0A8D0;
+  --green:#1A7A5A;--gl:#E8F8F2;
+  --amber:#B5720A;--al:#FEF4E6;
+  --blue:#1A5A9E;--bl2:#E8F2FD;
+}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Jost',sans-serif;background:#E8E4F8;display:flex;flex-direction:column;align-items:center;padding:0;}
+
+/* PAGE HEADER */
+.page-header{width:100%;max-width:480px;text-align:center;padding:16px 16px 10px;}
+.page-logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#2A1F6E;font-style:italic;letter-spacing:.05em;}
+.page-sub{font-size:11px;color:#A898E0;margin-top:2px;}
+
+/* OUTER WRAP */
+.wrap{width:100%;max-width:480px;flex:1;display:flex;flex-direction:column;padding:0 12px 12px;min-height:0;}
+
+/* TABS */
+.tabs{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap;justify-content:center;}
+.tab{padding:6px 13px;border-radius:99px;font-size:11px;cursor:pointer;border:0.5px solid var(--border);background:var(--card);color:var(--sub);font-family:'Jost',sans-serif;transition:all .15s;touch-action:manipulation;}
+.tab.on{background:var(--purple);color:#fff;border-color:var(--purple);}
+
+/* FRAME */
+.frame{background:linear-gradient(135deg,#C5BCE8,#EAE4FF);border-radius:20px;padding:2px;box-shadow:0 6px 30px rgba(91,79,207,.18);flex:1;display:flex;flex-direction:column;min-height:0;}
+.screen{background:var(--bg);border-radius:18px;overflow:hidden;flex:1;display:flex;flex-direction:column;min-height:0;}
+
+/* TOPBAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:var(--card);border-bottom:0.5px solid var(--border);flex-shrink:0;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--purple);font-style:italic;letter-spacing:.04em;}
+.top-r{display:flex;align-items:center;gap:8px;}
+.notif{width:28px;height:28px;border-radius:50%;background:var(--pl);display:flex;align-items:center;justify-content:center;color:var(--pm);font-size:14px;border:none;cursor:pointer;}
+.av{width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;}
+
+/* LAYOUT */
+.layout{display:flex;flex:1;min-height:0;}
+
+/* SIDEBAR */
+.sidebar{width:48px;border-right:0.5px solid var(--border);padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);flex-shrink:0;}
+.ni{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#C5BCE8;cursor:pointer;border:none;background:transparent;touch-action:manipulation;-webkit-appearance:none;}
+.ni.on{background:var(--pl);color:var(--purple);}
+.sp{flex:1;}
+
+/* MAIN SCROLL AREA */
+.main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+.page{display:none;}
+.page.on{display:block;}
+
+/* AVATARS */
+.ava{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;font-style:italic;color:#fff;}
+.ava1{background:linear-gradient(135deg,#C9749B,#8B4FCF);}
+.ava2{background:linear-gradient(135deg,#4FA8CF,#4FCF8B);}
+.ava3{background:linear-gradient(135deg,#CF8B4F,#CFB84F);}
+.ava4{background:linear-gradient(135deg,#8B4FCF,#CF4F7A);}
+.ava5{background:linear-gradient(135deg,#4FCF9B,#4F8BCF);}
+.ava6{background:linear-gradient(135deg,#CF4F4F,#CF8B4F);}
+
+/* VIDEO THUMBNAILS */
+.thumb{width:100%;height:150px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.thumb1{background:linear-gradient(160deg,#1a0533 0%,#6B3A8C 40%,#C9749B 100%);}
+.thumb2{background:linear-gradient(160deg,#0D1F3C 0%,#1A4A8C 50%,#4A90D9 100%);}
+.thumb3{background:linear-gradient(160deg,#0D2B1A 0%,#1A6B3A 50%,#5CBF8A 100%);}
+.thumb-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5) 0%,transparent 60%);}
+.thumb-model{position:absolute;bottom:0;left:50%;transform:translateX(-50%);}
+.model-silhouette{width:50px;height:100px;border-radius:25px 25px 0 0;opacity:.8;}
+.ms1{background:linear-gradient(to top,#F4C2D8,#E8A0C0);}
+.ms2{background:linear-gradient(to top,#A0C4F4,#78A8E8);}
+.ms3{background:linear-gradient(to top,#A0F4C4,#78E8A0);}
+.play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.88);display:flex;align-items:center;justify-content:center;color:var(--purple);font-size:16px;border:none;}
+.duration{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;font-size:9px;padding:2px 6px;border-radius:99px;}
+.collab-tag{position:absolute;top:8px;left:8px;background:var(--purple);color:#fff;font-size:9px;font-weight:500;padding:3px 9px;border-radius:99px;}
+
+/* FEED */
+.feed-hdr{padding:12px 14px 8px;background:var(--card);border-bottom:0.5px solid var(--border);}
+.feed-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--text);font-style:italic;}
+.feed-sub{font-size:10px;color:var(--sub);font-weight:300;margin-top:2px;}
+.stories{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;border-bottom:0.5px solid var(--border);background:var(--card);}
+.stories::-webkit-scrollbar{display:none;}
+.story{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;}
+.story-ring{width:44px;height:44px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--purple),#C5BCE8);}
+.story-inner{width:100%;height:100%;border-radius:50%;border:2px solid var(--bg);overflow:hidden;}
+.story-lbl{font-size:9px;color:var(--sub);text-align:center;}
+.feed-body{padding:10px 14px;display:flex;flex-direction:column;gap:10px;}
+.vcard{background:var(--card);border-radius:14px;overflow:hidden;border:0.5px solid var(--border);}
+.vcard-body{padding:10px 12px;}
+.vcard-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.cr-av{width:28px;height:28px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+.cr-name{font-size:12px;font-weight:500;color:var(--text);}
+.cr-handle{font-size:10px;color:var(--sub);}
+.vcard-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:6px;line-height:1.4;}
+.vtags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px;}
+.vtag{font-size:9px;padding:2px 7px;border-radius:99px;background:var(--pl);color:var(--purple);font-weight:500;}
+.vcard-bottom{display:flex;align-items:center;justify-content:space-between;}
+.vstats{display:flex;gap:8px;}
+.vstat{font-size:10px;color:var(--sub);display:flex;align-items:center;gap:2px;}
+.collab-btn{font-size:10px;font-weight:500;padding:5px 12px;border-radius:99px;background:var(--purple);color:#fff;border:none;cursor:pointer;font-family:'Jost',sans-serif;touch-action:manipulation;}
+
+/* INNER PAGES */
+.inner{padding:14px;}
+.accent-pill{width:24px;height:3px;background:var(--purple);border-radius:99px;margin-bottom:8px;}
+.greeting{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--text);font-style:italic;margin-bottom:2px;}
+.subgreet{font-size:10px;color:var(--sub);margin-bottom:14px;font-weight:300;}
+.stats2{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:14px;}
+.sc{border-radius:12px;padding:11px;background:var(--card);border:0.5px solid var(--border);}
+.sc.hi{background:var(--purple);border-color:var(--purple);}
+.sv{font-size:18px;font-weight:500;color:var(--text);}
+.sv.w{color:#fff;}
+.sl{font-size:10px;color:var(--sub);margin-top:2px;}
+.sl.w{color:rgba(255,255,255,.65);}
+.sd{font-size:10px;color:var(--green);margin-top:2px;}
+.sd.warn{color:var(--amber);}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.st{font-size:12px;font-weight:500;color:var(--purple);}
+.sa{font-size:11px;color:var(--pm);}
+.ccard{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:11px;background:var(--card);border:0.5px solid var(--border);margin-bottom:6px;}
+.bico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+.bi1{background:var(--pl);color:var(--purple);}
+.bi2{background:var(--gl);color:var(--green);}
+.bi3{background:var(--al);color:var(--amber);}
+.bi4{background:var(--bl2);color:var(--blue);}
+.ci2{flex:1;min-width:0;}
+.cn{font-size:12px;font-weight:500;color:var(--text);}
+.cm{font-size:10px;color:var(--sub);margin-top:1px;}
+.badge{display:inline-block;font-size:9px;font-weight:500;padding:2px 8px;border-radius:99px;}
+.bn{background:var(--pl);color:var(--purple);}
+.ba{background:var(--gl);color:var(--green);}
+.bp{background:var(--al);color:var(--amber);}
+.cpay{font-size:12px;font-weight:500;color:var(--text);flex-shrink:0;}
+.divider{height:0.5px;background:var(--border);margin:10px 0;}
+.arow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--border);}
+.arow:last-child{border:none;}
+.aico{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.aico1{background:var(--bl2);color:var(--blue);}
+.aico2{background:var(--gl);color:var(--green);}
+.ain{flex:1;}
+.an{font-size:12px;font-weight:500;color:var(--text);}
+.at{font-size:10px;color:var(--sub);margin-top:1px;}
+
+/* PROFILE */
+.profile-cover2{width:100%;height:90px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2A1F6E,#5B4FCF,#C9749B);position:relative;overflow:hidden;}
+.cover-pattern{position:absolute;inset:0;opacity:.12;background-image:radial-gradient(circle at 25% 50%,#fff 1px,transparent 1px),radial-gradient(circle at 75% 25%,#fff 1px,transparent 1px);background-size:28px 28px;}
+.cover-txt{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:rgba(255,255,255,.12);font-style:italic;letter-spacing:.1em;}
+.prof-body{padding:0 14px 14px;}
+.prof-top{margin-top:-22px;margin-bottom:8px;display:flex;align-items:flex-end;justify-content:space-between;}
+.prof-av{width:46px;height:46px;border-radius:50%;overflow:hidden;border:3px solid var(--bg);}
+.collab-btn2{padding:6px 13px;border-radius:99px;background:var(--purple);color:#fff;font-size:10px;font-weight:500;border:none;cursor:pointer;font-family:'Jost',sans-serif;touch-action:manipulation;}
+.prof-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--text);font-style:italic;}
+.prof-handle{font-size:10px;color:var(--sub);margin-bottom:5px;}
+.prof-bio{font-size:11px;color:var(--text);line-height:1.6;margin-bottom:10px;font-weight:300;}
+.prof-stats{display:flex;gap:14px;margin-bottom:10px;}
+.ps{text-align:center;}
+.psv{font-size:15px;font-weight:500;color:var(--text);}
+.psl{font-size:9px;color:var(--sub);}
+.rate-card{background:var(--pl);border-radius:11px;padding:9px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.rl{font-size:10px;color:var(--purple);font-weight:500;}
+.rv{font-size:12px;font-weight:500;color:var(--purple);}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.vgi{border-radius:7px;overflow:hidden;aspect-ratio:9/16;position:relative;display:flex;align-items:center;justify-content:center;}
+.vgi-overlay{position:absolute;bottom:3px;left:3px;font-size:8px;color:#fff;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:99px;}
+.vgi1{background:linear-gradient(160deg,#1a0533,#C9749B);}
+.vgi2{background:linear-gradient(160deg,#0D1F3C,#4A90D9);}
+.vgi3{background:linear-gradient(160deg,#0D2B1A,#5CBF8A);}
+.vgi4{background:linear-gradient(160deg,#2B1A0D,#CF8B4F);}
+.vgi5{background:linear-gradient(160deg,#1A0D2B,#8B4FCF);}
+.vgi-add{background:var(--pl);flex-direction:column;gap:2px;}
+
+/* PAYMENTS */
+.pay-hero{background:var(--purple);border-radius:14px;padding:14px 16px;margin-bottom:12px;position:relative;overflow:hidden;}
+.pay-hero::after{content:'';position:absolute;right:-10px;top:-10px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.06);}
+.ph-lbl{font-size:10px;color:rgba(255,255,255,.6);margin-bottom:2px;}
+.ph-val{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:#fff;font-style:italic;}
+.ph-sub{font-size:10px;color:rgba(255,255,255,.45);margin-top:2px;}
+.pay-mini{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:12px;}
+.pm2{background:var(--card);border-radius:11px;padding:10px 11px;border:0.5px solid var(--border);}
+.pmv{font-size:15px;font-weight:500;color:var(--text);}
+.pml{font-size:10px;color:var(--sub);margin-top:2px;}
+.payrow{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--border);}
+.payrow:last-child{border:none;}
+.pleft{display:flex;align-items:center;gap:7px;}
+.pbrand{font-size:12px;font-weight:500;color:var(--text);}
+.pdate{font-size:10px;color:var(--sub);}
+.pamt{font-size:12px;font-weight:500;}
+.paid{color:var(--green);}
+.pend{color:var(--amber);}
+.addbtn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:99px;border:0.5px solid var(--border);background:var(--card);color:var(--purple);font-size:11px;cursor:pointer;margin-top:10px;font-family:'Jost',sans-serif;touch-action:manipulation;}
+.footer-note{text-align:center;padding:10px 16px;font-size:10px;color:#A898E0;font-style:italic;font-family:'Cormorant Garamond',serif;}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <div class="page-logo">rebelion.io</div>
+  <div class="page-sub">Interactive Prototype · Investor Demo</div>
+</div>
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab on" id="tab-feed"       onclick="sw('feed')">✦ Feed</button>
+    <button class="tab"    id="tab-dashboard"  onclick="sw('dashboard')">Dashboard</button>
+    <button class="tab"    id="tab-profile"    onclick="sw('profile')">Profile</button>
+    <button class="tab"    id="tab-campaigns"  onclick="sw('campaigns')">Campaigns</button>
+    <button class="tab"    id="tab-payments"   onclick="sw('payments')">Payments</button>
+  </div>
+  <div class="frame">
+    <div class="screen">
+      <div class="topbar">
+        <span class="logo">rebelion</span>
+        <div class="top-r">
+          <button class="notif"><i class="ti ti-bell"></i></button>
+          <div class="av">SC</div>
+        </div>
+      </div>
+      <div class="layout">
+        <div class="sidebar">
+          <button class="ni on" id="ni-feed"      onclick="sw('feed')"><i class="ti ti-layout-grid"></i></button>
+          <button class="ni"    id="ni-dashboard" onclick="sw('dashboard')"><i class="ti ti-home"></i></button>
+          <button class="ni"    id="ni-profile"   onclick="sw('profile')"><i class="ti ti-user"></i></button>
+          <button class="ni"    id="ni-campaigns" onclick="sw('campaigns')"><i class="ti ti-speakerphone"></i></button>
+          <button class="ni"    id="ni-payments"  onclick="sw('payments')"><i class="ti ti-currency-dollar"></i></button>
+          <div class="sp"></div>
+          <button class="ni"><i class="ti ti-settings"></i></button>
+        </div>
+        <div class="main">
+
+          <!-- FEED -->
+          <div class="page on" id="page-feed">
+            <div class="feed-hdr">
+              <div class="feed-title">Discover Creators</div>
+              <div class="feed-sub">Business content only · No memes · No noise</div>
+            </div>
+            <div class="stories">
+              <div class="story"><div class="story-ring"><div class="story-inner"><div class="ava ava1">M</div></div></div><span class="story-lbl">@maya</span></div>
+              <div class="story"><div class="story-ring"><div class="story-inner"><div class="ava ava2">Z</div></div></div><span class="story-lbl">@zara.r</span></div>
+              <div class="story"><div class="story-ring"><div class="story-inner"><div class="ava ava3">J</div></div></div><span class="story-lbl">@james</span></div>
+              <div class="story"><div class="story-ring"><div class="story-inner"><div class="ava ava4">S</div></div></div><span class="story-lbl">@sofia</span></div>
+              <div class="story"><div class="story-ring"><div class="story-inner"><div class="ava ava5">E</div></div></div><span class="story-lbl">@elle</span></div>
+              <div class="story"><div class="story-ring"><div class="story-inner"><div class="ava ava6">L</div></div></div><span class="story-lbl">@leo</span></div>
+            </div>
+            <div class="feed-body">
+              <div class="vcard">
+                <div class="thumb thumb1"><div class="thumb-overlay"></div><div class="thumb-model"><div class="model-silhouette ms1"></div></div><button class="play-btn"><i class="ti ti-player-play-filled"></i></button><div class="duration">1:24</div><div class="collab-tag">✦ Glossier collab</div></div>
+                <div class="vcard-body">
+                  <div class="vcard-top"><div class="cr-av"><div class="ava ava1">M</div></div><div><div class="cr-name">Maya Lin</div><div class="cr-handle">@mayalin · 284K</div></div></div>
+                  <div class="vcard-title">Summer skincare routine ft. Glossier Futuredew — honest 30-day review</div>
+                  <div class="vtags"><span class="vtag">Skincare</span><span class="vtag">Beauty</span><span class="vtag">Lifestyle</span></div>
+                  <div class="vcard-bottom"><div class="vstats"><span class="vstat"><i class="ti ti-eye"></i> 48K</span><span class="vstat"><i class="ti ti-heart"></i> 3.2K</span><span class="vstat"><i class="ti ti-message"></i> 218</span></div><button class="collab-btn">Start collab</button></div>
+                </div>
+              </div>
+              <div class="vcard">
+                <div class="thumb thumb2"><div class="thumb-overlay"></div><div class="thumb-model"><div class="model-silhouette ms2"></div></div><button class="play-btn"><i class="ti ti-player-play-filled"></i></button><div class="duration">2:08</div><div class="collab-tag">✦ Nike collab</div></div>
+                <div class="vcard-body">
+                  <div class="vcard-top"><div class="cr-av"><div class="ava ava2">Z</div></div><div><div class="cr-name">Zara Rivera</div><div class="cr-handle">@zara.r · 512K</div></div></div>
+                  <div class="vcard-title">Nike Air Max — styling 5 outfits for spring 2026</div>
+                  <div class="vtags"><span class="vtag">Fashion</span><span class="vtag">Streetwear</span><span class="vtag">Style</span></div>
+                  <div class="vcard-bottom"><div class="vstats"><span class="vstat"><i class="ti ti-eye"></i> 92K</span><span class="vstat"><i class="ti ti-heart"></i> 7.8K</span><span class="vstat"><i class="ti ti-message"></i> 445</span></div><button class="collab-btn">Start collab</button></div>
+                </div>
+              </div>
+              <div class="vcard">
+                <div class="thumb thumb3"><div class="thumb-overlay"></div><div class="thumb-model"><div class="model-silhouette ms3"></div></div><button class="play-btn"><i class="ti ti-player-play-filled"></i></button><div class="duration">3:15</div><div class="collab-tag">✦ Lululemon collab</div></div>
+                <div class="vcard-body">
+                  <div class="vcard-top"><div class="cr-av"><div class="ava ava4">S</div></div><div><div class="cr-name">Sofia Chen</div><div class="cr-handle">@sofia.moves · 198K</div></div></div>
+                  <div class="vcard-title">Morning routine with Lululemon Align — why I switched from Gymshark</div>
+                  <div class="vtags"><span class="vtag">Wellness</span><span class="vtag">Fitness</span><span class="vtag">Lifestyle</span></div>
+                  <div class="vcard-bottom"><div class="vstats"><span class="vstat"><i class="ti ti-eye"></i> 31K</span><span class="vstat"><i class="ti ti-heart"></i> 2.1K</span><span class="vstat"><i class="ti ti-message"></i> 167</span></div><button class="collab-btn">Start collab</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DASHBOARD -->
+          <div class="page" id="page-dashboard">
+            <div class="inner">
+              <div class="accent-pill"></div>
+              <div class="greeting">Good morning, Sarah.</div>
+              <div class="subgreet">Thursday, June 4 · 3 items need your attention</div>
+              <div class="stats2">
+                <div class="sc hi"><div class="sv w">$4,200</div><div class="sl w">This month</div><div class="sd" style="color:#B8F0DA;">↑ 18%</div></div>
+                <div class="sc"><div class="sv">8</div><div class="sl">Active campaigns</div><div class="sd warn">3 need action</div></div>
+                <div class="sc"><div class="sv">5</div><div class="sl">PR packages</div><div class="sd">2 in transit</div></div>
+                <div class="sc"><div class="sv">$1,500</div><div class="sl">Pending payout</div><div class="sd warn">Due in 4 days</div></div>
+              </div>
+              <div class="sh"><span class="st">New offers</span><span class="sa">See all →</span></div>
+              <div class="ccard"><div class="bico bi1">GL</div><div class="ci2"><div class="cn">Glossier — Summer Skincare</div><div class="cm">Instagram Reel · Due Jun 20</div></div><span class="badge bn">New</span><span class="cpay">$800</span></div>
+              <div class="ccard"><div class="bico bi2">NK</div><div class="ci2"><div class="cn">Nike — Air Max Launch</div><div class="cm">TikTok · Due Jun 28</div></div><span class="badge bn">New</span><span class="cpay">$1,200</span></div>
+              <div class="divider"></div>
+              <div class="sh"><span class="st">Recent activity</span></div>
+              <div class="arow"><div class="aico aico1"><i class="ti ti-package"></i></div><div class="ain"><div class="an">Fenty Beauty PR box shipped</div><div class="at">FX928374 · Arrives Jun 8</div></div><span class="badge" style="background:var(--bl2);color:var(--blue);">In transit</span></div>
+              <div class="arow"><div class="aico aico2"><i class="ti ti-check"></i></div><div class="ain"><div class="an">Lululemon payment received</div><div class="at">$650 · Completed</div></div><span style="font-size:11px;color:var(--green);font-weight:500;">Paid ✓</span></div>
+            </div>
+          </div>
+
+          <!-- PROFILE -->
+          <div class="page" id="page-profile">
+            <div class="profile-cover2"><div class="cover-pattern"></div><div class="cover-txt">rebelion</div></div>
+            <div class="prof-body">
+              <div class="prof-top">
+                <div class="prof-av"><div class="ava ava1" style="width:46px;height:46px;font-size:16px;">M</div></div>
+                <button class="collab-btn2">✦ Invite to collab</button>
+              </div>
+              <div class="prof-name">Maya Lin</div>
+              <div class="prof-handle">@mayalin · Fashion & Lifestyle · NYC</div>
+              <div class="prof-bio">Honest reviews. Real collabs. Partnered with Glossier, Fenty, Lululemon & more.</div>
+              <div class="prof-stats">
+                <div class="ps"><div class="psv">284K</div><div class="psl">Followers</div></div>
+                <div class="ps"><div class="psv">5.2%</div><div class="psl">Engagement</div></div>
+                <div class="ps"><div class="psv">18</div><div class="psl">Collabs</div></div>
+                <div class="ps"><div class="psv">4.9★</div><div class="psl">Rating</div></div>
+              </div>
+              <div class="rate-card"><div><div class="rl">Starting rate</div><div style="font-size:10px;color:var(--pm);margin-top:1px;">Feed · Story · Reel</div></div><div class="rv">From $500 / post</div></div>
+              <div class="sh"><span class="st">Portfolio videos</span><span class="sa">+ Upload</span></div>
+              <div class="vgrid">
+                <div class="vgi vgi1"><div class="vgi-overlay">48K views</div></div>
+                <div class="vgi vgi2"><div class="vgi-overlay">31K views</div></div>
+                <div class="vgi vgi3"><div class="vgi-overlay">22K views</div></div>
+                <div class="vgi vgi4"><div class="vgi-overlay">19K views</div></div>
+                <div class="vgi vgi5"><div class="vgi-overlay">15K views</div></div>
+                <div class="vgi vgi-add"><span style="font-size:18px;color:var(--purple);">+</span><span style="font-size:9px;color:var(--pm);">Add video</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CAMPAIGNS -->
+          <div class="page" id="page-campaigns">
+            <div class="inner">
+              <div class="accent-pill"></div>
+              <div class="greeting">Campaigns</div>
+              <div class="subgreet">8 active · 4 new offers · 2 pending review</div>
+              <div style="display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap;">
+                <span class="badge ba" style="padding:4px 10px;font-size:10px;">Active (8)</span>
+                <span class="badge bn" style="padding:4px 10px;font-size:10px;">New (4)</span>
+                <span class="badge bp" style="padding:4px 10px;font-size:10px;">Pending (2)</span>
+              </div>
+              <div class="ccard"><div class="bico bi1">GL</div><div class="ci2"><div class="cn">Glossier — Summer Skincare</div><div class="cm">Reel + Story · $800 · Due Jun 20</div></div><span class="badge bn">New</span></div>
+              <div class="ccard"><div class="bico bi2">NK</div><div class="ci2"><div class="cn">Nike — Air Max Launch</div><div class="cm">TikTok · $1,200 · Due Jun 28</div></div><span class="badge bn">New</span></div>
+              <div class="ccard"><div class="bico bi2">LL</div><div class="ci2"><div class="cn">Lululemon — Align Collection</div><div class="cm">IG + YouTube · $650 · Due Jun 15</div></div><span class="badge ba">Active</span></div>
+              <div class="ccard"><div class="bico bi3">FB</div><div class="ci2"><div class="cn">Fenty Beauty — Lip Gloss</div><div class="cm">TikTok · $500 · Submitted</div></div><span class="badge bp">In review</span></div>
+              <div class="ccard"><div class="bico bi4">SP</div><div class="ci2"><div class="cn">Spotify — Wrapped Campaign</div><div class="cm">IG Story · $400 · Completed</div></div><span class="badge ba">Paid</span></div>
+            </div>
+          </div>
+
+          <!-- PAYMENTS -->
+          <div class="page" id="page-payments">
+            <div class="inner">
+              <div class="pay-hero">
+                <div class="ph-lbl">Total earned this month</div>
+                <div class="ph-val">$4,200</div>
+                <div class="ph-sub">↑ 18% from last month · $1,500 pending</div>
+              </div>
+              <div class="pay-mini">
+                <div class="pm2"><div class="pmv" style="color:var(--amber);">$1,500</div><div class="pml">Pending payout</div></div>
+                <div class="pm2"><div class="pmv">$18.4K</div><div class="pml">All time earned</div></div>
+              </div>
+              <div class="sh"><span class="st">Transaction history</span><span class="sa">CSV</span></div>
+              <div class="payrow"><div class="pleft"><div class="bico bi2" style="width:28px;height:28px;border-radius:50%;font-size:10px;">LL</div><div style="margin-left:5px;"><div class="pbrand">Lululemon</div><div class="pdate">Jun 1 · Align</div></div></div><span class="pamt paid">+$650</span></div>
+              <div class="payrow"><div class="pleft"><div class="bico bi4" style="width:28px;height:28px;border-radius:50%;font-size:10px;">SP</div><div style="margin-left:5px;"><div class="pbrand">Spotify</div><div class="pdate">May 28 · Wrapped</div></div></div><span class="pamt paid">+$400</span></div>
+              <div class="payrow"><div class="pleft"><div class="bico bi1" style="width:28px;height:28px;border-radius:50%;font-size:10px;">GL</div><div style="margin-left:5px;"><div class="pbrand">Glossier</div><div class="pdate">Due Jun 20</div></div></div><span class="pamt pend">$800 pending</span></div>
+              <div class="payrow"><div class="pleft"><div class="bico bi2" style="width:28px;height:28px;border-radius:50%;font-size:10px;">NK</div><div style="margin-left:5px;"><div class="pbrand">Nike</div><div class="pdate">Due Jun 28</div></div></div><span class="pamt pend">$1,200 pending</span></div>
+              <div class="payrow"><div class="pleft"><div class="bico bi3" style="width:28px;height:28px;border-radius:50%;font-size:10px;">FB</div><div style="margin-left:5px;"><div class="pbrand">Fenty Beauty</div><div class="pdate">May 15</div></div></div><span class="pamt paid">+$500</span></div>
+              <button class="addbtn"><i class="ti ti-file" style="font-size:13px;"></i> Create invoice</button>
+            </div>
+          </div>
+
+          <div class="footer-note">Brand names are illustrative only · Not actual partnerships</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const pages = ['feed','dashboard','profile','campaigns','payments'];
+
+function sw(name) {
+  // hide all pages
+  pages.forEach(function(p) {
+    var page = document.getElementById('page-' + p);
+    if (page) page.classList.remove('on');
+    var ni = document.getElementById('ni-' + p);
+    if (ni) ni.classList.remove('on');
+    var tab = document.getElementById('tab-' + p);
+    if (tab) tab.classList.remove('on');
+  });
+  // show selected
+  var activePage = document.getElementById('page-' + name);
+  if (activePage) activePage.classList.add('on');
+  var activeNi = document.getElementById('ni-' + name);
+  if (activeNi) activeNi.classList.add('on');
+  var activeTab = document.getElementById('tab-' + name);
+  if (activeTab) activeTab.classList.add('on');
+  // scroll to top
+  var main = document.querySelector('.main');
+  if (main) main.scrollTop = 0;
+}
+</script>
+</body>
+</html>
